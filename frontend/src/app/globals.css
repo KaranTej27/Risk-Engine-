@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+@theme {
+  /* Global Color Palette */
+  --color-primary-bg: #0B0F19;
+  --color-secondary-bg: #111827;
+  --color-card-bg: #1A2332;
+  --color-primary-accent: #D4AF37; /* Gold */
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #94A3B8;
+  --color-border-custom: #2A3441;
+
+  /* Typography Fonts */
+  --font-sans: var(--font-geist-sans), Inter, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+
+  /* Border Radius */
+  --radius-custom: 10px;
+
+  /* Shadows */
+  --shadow-premium-card: 0 4px 20px -2px rgba(0, 0, 0, 0.4), 0 2px 8px -1px rgba(0, 0, 0, 0.2);
+  --shadow-premium-glow: 0 0 15px 0px rgba(212, 175, 55, 0.15);
+  --shadow-premium-glow-success: 0 0 15px 0px rgba(34, 197, 94, 0.15);
+  --shadow-premium-glow-danger: 0 0 15px 0px rgba(239, 68, 68, 0.15);
+
+  /* Animation Utilities */
+  --animate-fade-in: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-up: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Theme Setup & CSS variables mapping */
+:root {
+  --background: #0B0F19;
+  --foreground: #FFFFFF;
+  --border-radius: 10px;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom Spacing Constants (mapped via Tailwind classes) */
+/* s-xs: 4px, s-sm: 8px, s-md: 16px, s-lg: 24px, s-xl: 32px, s-xxl: 48px, s-xxxl: 64px */
+
+/* ==========================================================================
+   Design System Utility Classes (Typography, Buttons, Cards, Inputs, Layout)
+   ========================================================================== */
+
+/* 1. Typography Utility Classes */
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #FFFFFF 60%, #94A3B8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  color: #FFFFFF;
+}
+
+.body-text {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #94A3B8;
+}
+
+.caption-text {
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: #94A3B8;
+  text-transform: uppercase;
+}
+
+/* 2. Global Component Classes */
+
+/* Primary Button - Dark Gold Luxury */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  background-color: #D4AF37;
+  color: #0B0F19;
+  border: 1px solid #D4AF37;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px -2px rgba(212, 175, 55, 0.3);
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: #D4AF37;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-premium-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary Button - Subtle Dark Metal border */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  background-color: #111827;
+  color: #FFFFFF;
+  border: 1px solid #2A3441;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-secondary:hover {
+  background-color: #1A2332;
+  border-color: #D4AF37;
+  transform: translateY(-2px);
+  color: #D4AF37;
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* Premium Card */
+.card-premium {
+  background-color: #1A2332;
+  border: 1px solid #2A3441;
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-premium-card);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-premium:hover {
+  border-color: #D4AF37;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-premium-card), var(--shadow-premium-glow);
+}
+
+/* Metric Cards - For financial variables display */
+.card-metric {
+  background-color: #1A2332;
+  border: 1px solid #2A3441;
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-premium-card);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-metric::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background-color: #D4AF37;
+  opacity: 0.8;
+}
+
+.card-metric:hover {
+  transform: translateY(-4px);
+  border-color: #D4AF37;
+  box-shadow: var(--shadow-premium-card), var(--shadow-premium-glow);
+}
+
+.card-metric.success::before {
+  background-color: #22C55E;
+}
+.card-metric.success:hover {
+  border-color: #22C55E;
+  box-shadow: var(--shadow-premium-card), var(--shadow-premium-glow-success);
+}
+
+.card-metric.danger::before {
+  background-color: #EF4444;
+}
+.card-metric.danger:hover {
+  border-color: #EF4444;
+  box-shadow: var(--shadow-premium-card), var(--shadow-premium-glow-danger);
+}
+
+/* Input Fields */
+.input-premium {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  background-color: #111827;
+  border: 1px solid #2A3441;
+  color: #FFFFFF;
+  border-radius: var(--border-radius);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.input-premium::placeholder {
+  color: #5A6A80;
+}
+
+.input-premium:focus {
+  border-color: #D4AF37;
+  background-color: #1A2332;
+  box-shadow: var(--shadow-premium-glow);
+}
+
+/* Search Bar with icon structure wrapper class */
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  font-size: 0.95rem;
+  background-color: #111827;
+  border: 1px solid #2A3441;
+  color: #FFFFFF;
+  border-radius: var(--border-radius);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: #D4AF37;
+  background-color: #1A2332;
+  box-shadow: var(--shadow-premium-glow);
+}
+
+.search-icon-wrapper {
+  position: absolute;
+  left: 1rem;
+  color: #94A3B8;
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.search-input:focus + .search-icon-wrapper {
+  color: #D4AF37;
+}
+
+/* Navigation Links */
+.nav-link-premium {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #94A3B8;
+  transition: color 0.3s ease;
+  padding: 0.5rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-link-premium:hover {
+  color: #FFFFFF;
+}
+
+.nav-link-premium::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0.75rem;
+  right: 0.75rem;
+  height: 2px;
+  background-color: #D4AF37;
+  transform: scaleX(0);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-premium:hover::after,
+.nav-link-premium.active::after {
+  transform: scaleX(1);
+}
+
+.nav-link-premium.active {
+  color: #FFFFFF;
+}
+
+/* Layout Containers & Sectioning */
+.container-premium {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.section-container {
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+  padding-bottom: clamp(2.5rem, 6vw, 5rem);
+  border-bottom: 1px solid #2A3441;
+}
+
+.section-container:last-child {
+  border-bottom: none;
+}
